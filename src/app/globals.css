@@ -1,0 +1,238 @@
+@import 'tailwindcss';
+
+/* Font families are injected by next/font as CSS variables on <html>. */
+@theme inline {
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-display: var(--font-noto-display), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+    /* Dark surfaces: deep navy, three levels of depth */
+    --color-ink: #06121d;
+    --color-ink-2: #0b1c2b;
+    --color-ink-3: #12293d;
+
+    /* Light surfaces: cool mist with a faint green cast */
+    --color-paper: #f2f6f5;
+    --color-paper-2: #e6eeec;
+    --color-paper-3: #d8e3e0;
+
+    /* Jade green: the primary brand accent */
+    --color-signal: #34d9a0; /* jade on dark surfaces */
+    --color-verdigris: #0a6b4f; /* jade on light surfaces (AA on paper) */
+
+    /* Blue: the secondary accent */
+    --color-sky: #6fb1ff; /* blue on dark surfaces */
+    --color-cobalt: #1d4fa8; /* blue on light surfaces (AA on paper) */
+
+    /* Text */
+    --color-muted-light: #4b5b63; /* on paper and paper-2 */
+    --color-muted-dark: #9fb3c0; /* on ink and ink-2 */
+
+    /* Hairlines */
+    --color-line-dark: #1c3347;
+    --color-line-light: #cbd9d5;
+
+    /* Form errors (light surfaces) */
+    --color-danger: #a11d2e;
+
+    /* Body-size scale, slightly larger than Tailwind defaults for readability */
+    --text-sm: 0.9375rem;
+    --text-sm--line-height: 1.6;
+    --text-base: 1.0625rem;
+    --text-base--line-height: 1.65;
+    --text-lg: 1.1875rem;
+    --text-lg--line-height: 1.65;
+
+    /* Fluid display scale (tighter tracking suits a sans display face) */
+    --text-display: clamp(2.75rem, 1.6rem + 5.6vw, 6.25rem);
+    --text-display--line-height: 1;
+    --text-display--letter-spacing: -0.035em;
+    --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
+    --text-h1--line-height: 1.05;
+    --text-h1--letter-spacing: -0.03em;
+    --text-h2: clamp(1.875rem, 1.35rem + 1.9vw, 3rem);
+    --text-h2--line-height: 1.1;
+    --text-h2--letter-spacing: -0.025em;
+
+    --breakpoint-xs: 22.5rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        color-scheme: light;
+        scrollbar-color: var(--color-line-light) var(--color-paper);
+    }
+    body {
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 1.0625rem;
+        line-height: 1.65;
+        font-feature-settings: 'kern', 'liga', 'calt';
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Display face for headings */
+    .font-display {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+    p,
+    dd,
+    li {
+        text-wrap: pretty;
+    }
+    /* Comfortable measure for running text */
+    p {
+        max-inline-size: 70ch;
+    }
+
+    /* Anchored sections clear the sticky header */
+    [id] {
+        scroll-margin-top: 5rem;
+    }
+
+    ::selection {
+        background: var(--color-verdigris);
+        color: var(--color-paper);
+    }
+    .on-dark ::selection {
+        background: var(--color-signal);
+        color: var(--color-ink);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-cobalt);
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+    .on-dark :focus-visible {
+        outline-color: var(--color-sky);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    /* Mono technical label: categories, step numbers, section eyebrows */
+    .label {
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        line-height: 1.25rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    /* Optional: a node dot before a label, echoing the wordmark */
+    .label-node::before {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 0.65em;
+        border-radius: 9999px;
+        background: currentColor;
+        vertical-align: 0.12em;
+    }
+
+    /* Surface helpers: dark sections set the text/line context once */
+    .surface-dark {
+        background: var(--color-ink);
+        color: var(--color-paper);
+        color-scheme: dark;
+    }
+    .surface-light {
+        background: var(--color-paper);
+        color: var(--color-ink);
+    }
+
+    /* Optional hairline grid ("engineering drawing"), fades out toward the bottom.
+       Add to a section that already has surface-dark / surface-light. */
+    .bg-blueprint,
+    .bg-blueprint-light,
+    .glow-dark {
+        position: relative;
+        isolation: isolate;
+    }
+    .bg-blueprint::before,
+    .bg-blueprint-light::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-size: 72px 72px;
+        background-position: -1px -1px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+        mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    }
+    .bg-blueprint::before {
+        background-image:
+            linear-gradient(to right, rgb(242 246 245 / 0.05) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(242 246 245 / 0.05) 1px, transparent 1px);
+    }
+    .bg-blueprint-light::before {
+        background-image:
+            linear-gradient(to right, rgb(6 18 29 / 0.06) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(6 18 29 / 0.06) 1px, transparent 1px);
+    }
+
+    /* Optional restrained glow for ONE dark section (the hero): jade top-right, blue bottom-left */
+    .glow-dark::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(60rem 30rem at 88% -10%, rgb(52 217 160 / 0.13), transparent 62%),
+            radial-gradient(48rem 28rem at 0% 110%, rgb(111 177 255 / 0.14), transparent 62%);
+    }
+
+    /* Optional 1px jade-to-blue rule, e.g. on top of the footer */
+    .rule-gradient {
+        height: 1px;
+        background: linear-gradient(to right, var(--color-signal), var(--color-sky), transparent 80%);
+    }
+
+    /* Optional entrance: <h1 className="rise" style={{ '--i': 1 } as React.CSSProperties}> */
+    .rise {
+        animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        animation-delay: calc(var(--i, 0) * 80ms);
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
