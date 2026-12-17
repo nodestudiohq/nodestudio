@@ -10,8 +10,8 @@ export const SITE = {
 
 export const CONTACT = {
     /** International format, digits only, as required by wa.me. */
-    whatsappNumber: '919851936875',
-    whatsappDisplay: '+91 98519 36875',
+    whatsappNumber: '918906061252',
+    whatsappDisplay: '+91 8906061252',
     email: 'office@nodestudio.in',
 } as const;
 
